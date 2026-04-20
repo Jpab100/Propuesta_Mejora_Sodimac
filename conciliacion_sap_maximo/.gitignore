@@ -1,0 +1,56 @@
+# ─────────────────────────────────────────────
+#  SENSIBLE / CREDENTIALS
+# ─────────────────────────────────────────────
+.env                  # Variables de entorno con contraseñas y URLs de BD
+
+# ─────────────────────────────────────────────
+#  DATOS Y ARCHIVOS DE TRABAJO
+# ─────────────────────────────────────────────
+data/                 # Archivos Excel / CSV que se cargan en la app
+logs/                 # Logs generados en tiempo de ejecución
+
+# ─────────────────────────────────────────────
+#  PYTHON
+# ─────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.Python
+
+# Distribución / empaquetado
+build/
+dist/
+*.egg-info/
+*.egg
+MANIFEST
+
+# pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# mypy
+.mypy_cache/
+.dmypy.json
+
+# ─────────────────────────────────────────────
+#  IDEs Y EDITORES
+# ─────────────────────────────────────────────
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.DS_Store
+Thumbs.db
