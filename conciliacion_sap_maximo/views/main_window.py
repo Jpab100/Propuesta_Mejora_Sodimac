@@ -45,6 +45,8 @@ class MainWindow:
         self._estado_carga_id: int | None = None
         self.inconsistencias = []  # ESTADO EN MEMORIA
         self.resultado_conciliacion = None
+        self.registros_sap_global = []
+        self.registros_maximo_global = []
         
         self._configurar_ventana()
         self._configurar_estilos()
@@ -251,6 +253,8 @@ class MainWindow:
             self._frame_contenido,
             on_carga_exitosa=self._on_carga_exitosa,
             set_status=self.set_status,
+            get_registros_sap=lambda: self.registros_sap_global,
+            get_registros_maximo=lambda: self.registros_maximo_global,
         )
         self._vistas["resultados"] = ResultadoView(
             self._frame_contenido,
@@ -295,11 +299,13 @@ class MainWindow:
 
     # ── Callbacks ────────────────────────────────────────────────────────────
 
-    def _on_carga_exitosa(self, carga_id: int, resultado_conc):
+    def _on_carga_exitosa(self, carga_id: int, resultado_conc, registros_sap: list, registros_maximo: list):
         """Llamado por CargaView cuando la carga + conciliación terminan."""
         self._estado_carga_id = carga_id
         self.resultado_conciliacion = resultado_conc
         self.inconsistencias = resultado_conc.inconsistencias
+        self.registros_sap_global = registros_sap
+        self.registros_maximo_global = registros_maximo
         self._navegar("resultados")
 
     def set_status(self, mensaje: str, color: str = COLOR_MUTED):

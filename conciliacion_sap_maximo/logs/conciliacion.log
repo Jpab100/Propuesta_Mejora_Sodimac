@@ -2922,3 +2922,24 @@ AttributeError: type object 'TipoInconsistencia' has no attribute 'ORDEN_FALTANT
 2026-04-26 22:49:29 | INFO     | controllers.conciliacion_controller | Comparando datos (OT_FALTANTE_EN_SAP, OT_FALTANTE_EN_MAXIMO, VALOR_DIFERENTE)...
 2026-04-26 22:49:29 | INFO     | controllers.conciliacion_controller | Se detectaron 177 inconsistencia(s).
 2026-04-26 22:49:29 | INFO     | controllers.conciliacion_controller | Conciliación finalizada.
+2026-04-26 22:51:35 | INFO     | __main__ | ============================================================
+2026-04-26 22:51:35 | INFO     | __main__ | Iniciando Sistema de Conciliación SAP vs Máximo
+2026-04-26 22:51:35 | INFO     | __main__ | ============================================================
+2026-04-26 22:51:36 | INFO     | __main__ | Interfaz gráfica iniciada.
+2026-04-26 22:51:42 | INFO     | controllers.carga_controller | Leyendo archivo SAP...
+2026-04-26 22:51:42 | INFO     | utils.excel_reader | Leyendo archivo SAP: Sap_Data.xlsx (hoja=0)
+2026-04-26 22:51:42 | INFO     | utils.excel_reader | Archivo de SAP cargado exitosamente: 963 registros.
+2026-04-26 22:51:42 | INFO     | controllers.carga_controller | Leyendo archivo Máximo...
+2026-04-26 22:51:42 | INFO     | utils.excel_reader | Leyendo archivo Máximo: Maximo_Data.xlsx (hoja=0)
+2026-04-26 22:51:42 | WARNING  | utils.validators | Máximo: 1 fila(s) con 'valor_cotizado' no numérico — serán ignoradas.
+2026-04-26 22:51:42 | INFO     | utils.excel_reader | Archivo de Máximo cargado exitosamente: 962 registros.
+2026-04-26 22:51:42 | INFO     | controllers.carga_controller | Convirtiendo registros a memoria...
+2026-04-26 22:51:42 | INFO     | controllers.carga_controller | Carga completada — SAP: 963 registros, Máximo: 962 registros.
+2026-04-26 22:51:42 | INFO     | controllers.conciliacion_controller | Comparando datos (OT_FALTANTE_EN_SAP, OT_FALTANTE_EN_MAXIMO, VALOR_DIFERENTE)...
+2026-04-26 22:51:42 | INFO     | controllers.conciliacion_controller | Se detectaron 177 inconsistencia(s).
+2026-04-26 22:51:42 | INFO     | controllers.conciliacion_controller | Conciliación finalizada.
+2026-04-26 23:03:25 | INFO     | __main__ | ============================================================
+2026-04-26 23:03:25 | INFO     | __main__ | Iniciando Sistema de Conciliación SAP vs Máximo
+2026-04-26 23:03:25 | INFO     | __main__ | ============================================================
+2026-04-26 23:03:26 | INFO     | __main__ | Interfaz gráfica iniciada.
+2026-04-26 23:04:10 | INFO     | __main__ | Aplicación cerrada correctamente.

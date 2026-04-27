@@ -47,17 +47,22 @@ class CargaView(tk.Frame):
     def __init__(
         self,
         parent: tk.Widget,
-        on_carga_exitosa: Callable[[int], None],
+        on_carga_exitosa: Callable,
         set_status: Callable[[str], None],
+        get_registros_sap: Callable[[], list] = None,
+        get_registros_maximo: Callable[[], list] = None,
     ):
         super().__init__(parent, bg=BG_DARK)
         self._on_carga_exitosa = on_carga_exitosa
         self._set_status = set_status
+        self._get_registros_sap = get_registros_sap or (lambda: [])
+        self._get_registros_maximo = get_registros_maximo or (lambda: [])
 
         self._ruta_sap = tk.StringVar(value="")
         self._ruta_maximo = tk.StringVar(value="")
         self._progreso = tk.DoubleVar(value=0.0)
         self._procesando = False
+        self._acumular = tk.BooleanVar(value=False)
 
         # Un BooleanVar por cada tipo de inconsistencia (todos activos por defecto)
         self._tipos_vars: dict[TipoInconsistencia, tk.BooleanVar] = {
@@ -127,6 +132,20 @@ class CargaView(tk.Frame):
             command=self._limpiar,
         )
         self._btn_limpiar.pack(side="left", padx=(8, 0))
+
+        # Checkbox Acumular
+        tk.Checkbutton(
+            btn_frame,
+            text="Acumular con datos cargados previamente",
+            variable=self._acumular,
+            bg=BG_DARK,
+            fg=COLOR_TEXT,
+            selectcolor=BG_CARD,
+            activebackground=BG_DARK,
+            activeforeground=COLOR_ACCENT,
+            font=("Segoe UI", 10),
+            cursor="hand2",
+        ).pack(side="left", padx=(24, 0))
 
         # ── Panel ¿Qué comparar? (checkboxes) ────────────────────────────────
         self._construir_checkboxes()
@@ -363,9 +382,19 @@ class CargaView(tk.Frame):
                 return
 
             resultado_carga = cargar_archivos(ruta_sap, ruta_maximo, callback_progreso=progress_cb)
+            
+            # Acumulación de registros
+            registros_sap_final = resultado_carga.registros_sap
+            registros_maximo_final = resultado_carga.registros_maximo
+            
+            if self._acumular.get():
+                registros_sap_final = self._get_registros_sap() + registros_sap_final
+                registros_maximo_final = self._get_registros_maximo() + registros_maximo_final
+                self._log(f"  → Acumulando: SAP ({len(registros_sap_final)}), Máximo ({len(registros_maximo_final)})")
+            
             resultado_conc = ejecutar_conciliacion(
-                registros_sap=resultado_carga.registros_sap,
-                registros_maximo=resultado_carga.registros_maximo,
+                registros_sap=registros_sap_final,
+                registros_maximo=registros_maximo_final,
                 carga_id=resultado_carga.carga_id,
                 callback_progreso=progress_cb,
                 tipos_activos=tipos_activos,
@@ -375,8 +404,8 @@ class CargaView(tk.Frame):
 
             resumen = (
                 f"\n✅ Conciliación completada exitosamente.\n"
-                f"   SAP: {resultado_carga.total_sap} registros\n"
-                f"   Máximo: {resultado_carga.total_maximo} registros\n"
+                f"   SAP (Total Memoria): {len(registros_sap_final)} registros\n"
+                f"   Máximo (Total Memoria): {len(registros_maximo_final)} registros\n"
                 f"   Inconsistencias detectadas: {resultado_conc.total_inconsistencias}\n"
             )
             self._log(resumen)
@@ -385,7 +414,9 @@ class CargaView(tk.Frame):
             # Notificar a la ventana principal (en hilo UI)
             self.after(100, lambda: self._on_carga_exitosa(
                 resultado_carga.carga_id,
-                resultado_conc
+                resultado_conc,
+                registros_sap_final,
+                registros_maximo_final
             ))
 
         except Exception as exc:
