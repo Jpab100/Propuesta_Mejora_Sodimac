@@ -4,8 +4,7 @@ main.py
 Punto de entrada del sistema de conciliación SAP vs Máximo.
 
 Responsabilidades:
-  1. Inicializar la base de datos (crear tablas si no existen)
-  2. Crear y lanzar la ventana principal de Tkinter
+  1. Crear y lanzar la ventana principal de Tkinter
 
 Uso:
     python main.py
@@ -21,7 +20,6 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 # ── Importaciones del proyecto ───────────────────────────────────────────────
-from config.database import init_db
 from utils.logger import get_logger
 
 logger = get_logger(__name__)
@@ -33,15 +31,7 @@ def main():
     logger.info("Iniciando Sistema de Conciliación SAP vs Máximo")
     logger.info("=" * 60)
 
-    # 1. Inicializar base de datos
-    try:
-        init_db()
-    except Exception as exc:
-        logger.critical("No se pudo inicializar la base de datos: %s", exc, exc_info=True)
-        print(f"\n❌ Error crítico: No se pudo conectar a la base de datos.\n{exc}")
-        sys.exit(1)
-
-    # 2. Lanzar interfaz gráfica
+    # Lanzar interfaz gráfica
     try:
         from views.main_window import MainWindow
         app = MainWindow()
@@ -49,7 +39,7 @@ def main():
         app.mainloop()
     except Exception as exc:
         logger.critical("Error fatal en la aplicación: %s", exc, exc_info=True)
-        print(f"\n❌ Error fatal: {exc}")
+        print(f"\n Error fatal: {exc}")
         sys.exit(1)
 
     logger.info("Aplicación cerrada correctamente.")

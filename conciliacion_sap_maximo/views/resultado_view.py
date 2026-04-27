@@ -14,7 +14,6 @@ import tkinter as tk
 from tkinter import ttk
 from typing import Callable, List, Optional
 
-from controllers.conciliacion_controller import obtener_inconsistencias
 from models.inconsistencia import Inconsistencia, TipoInconsistencia, ETIQUETA_TIPO
 from utils.logger import get_logger
 
@@ -183,27 +182,27 @@ class ResultadoView(tk.Frame):
 
     # ── Ciclo de vida ─────────────────────────────────────────────────────────
 
-    def on_mostrar(self, carga_id: Optional[int]):
+    def on_mostrar(self, carga_id: Optional[int], inconsistencias: List[Inconsistencia] = None):
         """Llamado cuando la vista se hace visible."""
-        if carga_id is None:
+        if carga_id is None or inconsistencias is None:
             self._label_subtitulo.config(text="Sin datos cargados. Ve al panel de Carga primero.")
             return
         if carga_id == self._carga_id:
             return  # Ya cargado, no recargar
         self._carga_id = carga_id
+        self._inconsistencias = inconsistencias
         self._cargar_datos()
 
     def _cargar_datos(self):
         if self._carga_id is None:
             return
         try:
-            self._inconsistencias = obtener_inconsistencias(self._carga_id)
             self._actualizar_stats()
             self._poblar_tabla(self._inconsistencias)
             self._label_subtitulo.config(
-                text=f"Carga #{self._carga_id} — {len(self._inconsistencias)} inconsistencia(s) detectadas."
+                text=f"Carga en memoria — {len(self._inconsistencias)} inconsistencia(s) detectadas."
             )
-            self._set_status(f"Resultados cargados: {len(self._inconsistencias)} inconsistencias.")
+            self._set_status(f"Resultados mostrados: {len(self._inconsistencias)} inconsistencias.")
         except Exception as exc:
             logger.error("Error cargando resultados: %s", exc)
             self._set_status(f"Error: {exc}")

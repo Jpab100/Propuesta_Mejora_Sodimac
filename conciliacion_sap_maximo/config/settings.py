@@ -36,17 +36,22 @@ class Settings:
     VALOR_TOLERANCIA: float = float(os.getenv("VALOR_TOLERANCIA", "0.0"))
 
     # ── Columnas esperadas en Excel ─────────────────────────
-    # Este mapa permite renombrar columnas del Excel al nombre
-    # interno del sistema. Ajustar si los headers difieren.
+    # Encabezados reales en el archivo Excel (siempre en este orden):
+    #   N° OT | ORDEN | VALOR COTIZADO
+    #
+    # Las claves son los nombres YA normalizados por _normalizar_nombre()
+    # (lowercase, sin tildes, espacios → '_').
+    # El símbolo ° no es un diacrítico, por lo que se conserva.
     COLUMNAS_SAP: dict = {
-        "ot": "ot",
+        "n°_ot": "ot",
         "orden": "orden",
-        "valor cotizado": "valor_cotizado",
+        "valor_cotizado": "valor_cotizado",
     }
+    # Encabezados reales en Máximo: ot maximo | orden | costo max
     COLUMNAS_MAXIMO: dict = {
-        "ot": "ot",
+        "ot_maximo": "ot",
         "orden": "orden",
-        "valor cotizado": "valor_cotizado",
+        "costo_max": "valor_cotizado",
     }
 
     # ── Logging ─────────────────────────────────────────────

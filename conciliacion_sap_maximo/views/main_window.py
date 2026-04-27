@@ -43,6 +43,9 @@ class MainWindow:
     def __init__(self):
         self.root = tk.Tk()
         self._estado_carga_id: int | None = None
+        self.inconsistencias = []  # ESTADO EN MEMORIA
+        self.resultado_conciliacion = None
+        
         self._configurar_ventana()
         self._configurar_estilos()
         self._construir_layout()
@@ -178,6 +181,7 @@ class MainWindow:
         nav_items = [
             ("📂  Cargar Archivos", "carga"),
             ("📊  Resultados",      "resultados"),
+            ("📈  Dashboard",       "dashboard"),
             ("📄  Exportar Reporte","reporte"),
         ]
         for label, key in nav_items:
@@ -239,6 +243,7 @@ class MainWindow:
         from views.carga_view import CargaView
         from views.resultado_view import ResultadoView
         from views.reporte_view import ReporteView
+        from views.dashboard_view import DashboardView
 
         self._vistas: dict[str, tk.Frame] = {}
 
@@ -251,9 +256,14 @@ class MainWindow:
             self._frame_contenido,
             set_status=self.set_status,
         )
+        self._vistas["dashboard"] = DashboardView(
+            self._frame_contenido,
+            set_status=self.set_status,
+        )
         self._vistas["reporte"] = ReporteView(
             self._frame_contenido,
             get_carga_id=lambda: self._estado_carga_id,
+            get_inconsistencias=lambda: self.inconsistencias,
             set_status=self.set_status,
         )
 
@@ -276,13 +286,20 @@ class MainWindow:
         if vista:
             vista.lift()
             if hasattr(vista, "on_mostrar"):
-                vista.on_mostrar(self._estado_carga_id)
+                if destino == "dashboard":
+                    vista.on_mostrar(self.resultado_conciliacion)
+                elif destino == "resultados":
+                    vista.on_mostrar(self._estado_carga_id, self.inconsistencias)
+                else:
+                    vista.on_mostrar(self._estado_carga_id)
 
     # ── Callbacks ────────────────────────────────────────────────────────────
 
-    def _on_carga_exitosa(self, carga_id: int):
+    def _on_carga_exitosa(self, carga_id: int, resultado_conc):
         """Llamado por CargaView cuando la carga + conciliación terminan."""
         self._estado_carga_id = carga_id
+        self.resultado_conciliacion = resultado_conc
+        self.inconsistencias = resultado_conc.inconsistencias
         self._navegar("resultados")
 
     def set_status(self, mensaje: str, color: str = COLOR_MUTED):

@@ -11,9 +11,9 @@ import threading
 import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
-from typing import Callable, Optional
+from typing import Callable, Optional, List
 
-from controllers.conciliacion_controller import obtener_inconsistencias
+from models.inconsistencia import Inconsistencia
 from controllers.reporte_controller import generar_reporte
 from utils.logger import get_logger
 
@@ -34,6 +34,7 @@ class ReporteView(tk.Frame):
     Args:
         parent:      Frame padre.
         get_carga_id: Función que retorna el carga_id activo.
+        get_inconsistencias: Función que retorna la lista de inconsistencias en memoria.
         set_status:  Callback para la barra de estado global.
     """
 
@@ -41,10 +42,12 @@ class ReporteView(tk.Frame):
         self,
         parent: tk.Widget,
         get_carga_id: Callable[[], Optional[int]],
+        get_inconsistencias: Callable[[], List[Inconsistencia]],
         set_status: Callable[[str], None],
     ):
         super().__init__(parent, bg=BG_DARK)
         self._get_carga_id = get_carga_id
+        self._get_inconsistencias = get_inconsistencias
         self._set_status = set_status
         self._dir_salida = tk.StringVar(value=str(Path.home() / "Desktop"))
 
@@ -171,7 +174,7 @@ class ReporteView(tk.Frame):
         """Llamado cuando el panel se hace visible."""
         if carga_id:
             self._label_estado.config(
-                text=f"Carga activa: #{carga_id} — Lista para exportar.",
+                text=f"Carga en memoria activa — Lista para exportar.",
                 fg=COLOR_SUCCESS,
             )
         else:
@@ -197,16 +200,17 @@ class ReporteView(tk.Frame):
         self._btn_exportar.config(state="disabled", text="⏳  Generando...")
         self._label_estado.config(text="Generando reporte...", fg=COLOR_MUTED)
 
+        inconsistencias = self._get_inconsistencias()
+
         hilo = threading.Thread(
             target=self._generar_en_hilo,
-            args=(carga_id, self._dir_salida.get()),
+            args=(carga_id, inconsistencias, self._dir_salida.get()),
             daemon=True,
         )
         hilo.start()
 
-    def _generar_en_hilo(self, carga_id: int, directorio: str):
+    def _generar_en_hilo(self, carga_id: int, inconsistencias: List[Inconsistencia], directorio: str):
         try:
-            inconsistencias = obtener_inconsistencias(carga_id)
             ruta = generar_reporte(inconsistencias, carga_id, directorio)
 
             msg = f"✅ Reporte generado: {ruta.name}"

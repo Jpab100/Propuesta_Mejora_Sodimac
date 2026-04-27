@@ -1,46 +1,20 @@
 """
 models/registro_maximo.py
 -------------------------
-Modelo ORM para la tabla 'registros_maximo'.
-
-Almacena los datos importados desde el archivo Excel de Máximo,
-asociados a una Carga específica.
-
-Nota: Misma estructura que RegistroSAP de forma intencional —
-cada tabla tiene su propio historial independiente.
+Estructura de datos en memoria para un registro Máximo.
 """
 
+from dataclasses import dataclass, field
 from datetime import datetime
 
-from sqlalchemy import DateTime, ForeignKey, Integer, Numeric, String, func
-from sqlalchemy.orm import Mapped, mapped_column, relationship
-
-from models.base import Base
-
-
-class RegistroMaximo(Base):
-    __tablename__ = "registros_maximo"
-
-    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-
-    carga_id: Mapped[int] = mapped_column(
-        Integer,
-        ForeignKey("cargas.id", ondelete="CASCADE"),
-        nullable=False,
-        index=True,
-    )
-
-    ot: Mapped[str] = mapped_column(String(100), nullable=False, index=True)
-    orden: Mapped[str] = mapped_column(String(100), nullable=False, index=True)
-    valor_cotizado: Mapped[float] = mapped_column(
-        Numeric(precision=18, scale=4), nullable=False
-    )
-
-    creado_en: Mapped[datetime] = mapped_column(
-        DateTime, default=func.now(), nullable=False
-    )
-
-    carga: Mapped["Carga"] = relationship("Carga", back_populates="registros_maximo")
+@dataclass
+class RegistroMaximo:
+    ot: str
+    orden: str
+    valor_cotizado: float
+    carga_id: int = 1
+    id: int = 0
+    creado_en: datetime = field(default_factory=datetime.now)
 
     def __repr__(self) -> str:
         return (

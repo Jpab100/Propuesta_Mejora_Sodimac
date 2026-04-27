@@ -36,6 +36,7 @@ def _normalizar_nombre(nombre: str) -> str:
     Ejemplos:
       "Valor Cotizado"  → "valor_cotizado"
       "OT"              → "ot"
+      "N° OT"           → "n°_ot"   (° no es diacrítico, se conserva)
       "Número Órden"    → "numero_orden"
     """
     # Eliminar tildes/diacríticos

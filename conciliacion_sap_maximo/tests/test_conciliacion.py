@@ -38,7 +38,7 @@ class TestConciliacion(unittest.TestCase):
         """Helper: construye mocks y llama a _comparar."""
         sap = [_mock_sap(*d) for d in datos_sap]
         maximo = [_mock_maximo(*d) for d in datos_maximo]
-        return _comparar(sap, maximo)
+        return _comparar(sap, maximo, tipos_activos=set(TipoInconsistencia))
 
     # ── OT Faltante ───────────────────────────────────────────────────────────
 
