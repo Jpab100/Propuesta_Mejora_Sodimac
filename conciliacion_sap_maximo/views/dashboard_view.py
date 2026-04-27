@@ -32,8 +32,6 @@ COLOR_MUTED  = "#6C7086"
 COLOR_CHART = {
     TipoInconsistencia.OT_FALTANTE_EN_MAXIMO:    "#F38BA8", # Rojo
     TipoInconsistencia.OT_FALTANTE_EN_SAP:       "#FAB387", # Naranja
-    TipoInconsistencia.ORDEN_FALTANTE_EN_MAXIMO: "#F9E2AF", # Amarillo
-    TipoInconsistencia.ORDEN_FALTANTE_EN_SAP:    "#A6E3A1", # Verde
     TipoInconsistencia.VALOR_DIFERENTE:          "#89DCEB", # Celeste
 }
 
@@ -99,7 +97,7 @@ class DashboardView(tk.Frame):
         
         tk.Label(
             self._frame_barras, 
-            text="Top 10 Diferencias de Valor", 
+            text="Impacto Económico por Tipo", 
             bg=BG_CARD, fg=COLOR_TEXT, 
             font=("Segoe UI", 14, "bold")
         ).pack(pady=(16, 0))
@@ -216,22 +214,36 @@ class DashboardView(tk.Frame):
         if self._canvas_pastel:
             self._canvas_pastel.get_tk_widget().destroy()
             
-        conteos = {}
+        # Cambiamos título
+        for widget in self._frame_pastel.winfo_children():
+            if isinstance(widget, tk.Label) and "Distribución" in widget.cget("text"):
+                widget.config(text="Impacto Económico")
+                
+        # Calcular sumas de impacto en vez de conteos
+        impactos = {tipo: 0.0 for tipo in TipoInconsistencia}
         for inc in self._inconsistencias:
-            conteos[inc.tipo_inconsistencia] = conteos.get(inc.tipo_inconsistencia, 0) + 1
-            
-        if not conteos:
+            if inc.tipo_inconsistencia == TipoInconsistencia.OT_FALTANTE_EN_MAXIMO:
+                if inc.valor_sap is not None:
+                    impactos[inc.tipo_inconsistencia] += float(inc.valor_sap)
+            elif inc.tipo_inconsistencia == TipoInconsistencia.OT_FALTANTE_EN_SAP:
+                if inc.valor_maximo is not None:
+                    impactos[inc.tipo_inconsistencia] += float(inc.valor_maximo)
+            elif inc.tipo_inconsistencia == TipoInconsistencia.VALOR_DIFERENTE:
+                if inc.diferencia is not None:
+                    impactos[inc.tipo_inconsistencia] += abs(float(inc.diferencia))
+                    
+        # Filtrar
+        impactos_filtrados = {tipo: val for tipo, val in impactos.items() if val > 0}
+        
+        if not impactos_filtrados:
             return
 
         labels = []
         sizes = []
         colors = []
         
-        for tipo, count in conteos.items():
-            # Texto multilínea para que no ocupe tanto ancho
-            etiqueta = ETIQUETA_TIPO.get(tipo, str(tipo)).replace(" en ", "\nen ")
-            labels.append(f"{etiqueta}\n({count})")
-            sizes.append(count)
+        for tipo, monto in impactos_filtrados.items():
+            sizes.append(monto)
             colors.append(COLOR_CHART.get(tipo, "#A6ADC8"))
 
         fig, ax = plt.subplots(figsize=(5, 4), dpi=100)
@@ -239,18 +251,48 @@ class DashboardView(tk.Frame):
         
         wedges, texts, autotexts = ax.pie(
             sizes, 
-            labels=labels, 
             colors=colors, 
             autopct='%1.1f%%',
+            pctdistance=0.75,
             startangle=140,
             textprops={'color': COLOR_TEXT, 'fontsize': 9},
-            wedgeprops={'linewidth': 1.5, 'edgecolor': BG_CARD}
+            wedgeprops={'linewidth': 1.5, 'edgecolor': BG_CARD, 'width': 0.4}
         )
         
-        # Estilizar porcentajes internos
         for autotext in autotexts:
             autotext.set_color(BG_DARK)
             autotext.set_weight('bold')
+
+        # Diferencia total en el centro
+        suma_sap = getattr(self._resultado_conc, 'suma_sap', 0.0)
+        suma_maximo = getattr(self._resultado_conc, 'suma_maximo', 0.0)
+        diferencia_total = abs(suma_sap - suma_maximo)
+        
+        # Formatear diferencia total para que quepa (ej. $1.2M)
+        def formato_corto(val):
+            if val >= 1_000_000_000:
+                return f"${val/1_000_000_000:.1f}B"
+            elif val >= 1_000_000:
+                return f"${val/1_000_000:.1f}M"
+            elif val >= 1_000:
+                return f"${val/1_000:.1f}K"
+            return f"${val:,.0f}"
+
+        centro_texto = f"Brecha\n{formato_corto(diferencia_total)}"
+        ax.text(0, 0, centro_texto, ha='center', va='center', 
+                fontsize=14, fontweight='bold', color=COLOR_TEXT)
+
+        leyenda_labels = [ETIQUETA_TIPO.get(t, str(t)) for t in impactos_filtrados.keys()]
+        ax.legend(
+            wedges, leyenda_labels,
+            title="Tipo de Inconsistencia",
+            loc="center left",
+            bbox_to_anchor=(1, 0, 0.5, 1),
+            frameon=False,
+            labelcolor=COLOR_TEXT,
+            fontsize=8
+        )
+        plt.setp(ax.get_legend().get_title(), color=COLOR_TEXT)
 
         fig.tight_layout()
 
@@ -263,53 +305,71 @@ class DashboardView(tk.Frame):
         if self._canvas_barras:
             self._canvas_barras.get_tk_widget().destroy()
             
-        # Filtrar solo los que son diferencia de valor
-        diferencias = [
-            inc for inc in self._inconsistencias 
-            if inc.tipo_inconsistencia == TipoInconsistencia.VALOR_DIFERENTE and inc.diferencia is not None
-        ]
-        
-        if not diferencias:
+        # Actualizar título
+        for widget in self._frame_barras.winfo_children():
+            if isinstance(widget, tk.Label) and "Impacto Económico" in widget.cget("text"):
+                widget.config(text="Balance Global")
+
+        if not self._resultado_conc:
             tk.Label(
                 self._frame_barras, 
-                text="No hay diferencias de valor para mostrar.", 
+                text="No hay datos financieros.", 
                 bg=BG_CARD, fg=COLOR_MUTED, font=("Segoe UI", 10)
             ).pack(expand=True)
             return
             
-        # Ordenar por diferencia absoluta descendente y tomar top 10
-        diferencias.sort(key=lambda x: abs(float(x.diferencia)), reverse=True)
-        top_10 = diferencias[:10]
+        suma_sap = getattr(self._resultado_conc, 'suma_sap', 0.0)
+        suma_maximo = getattr(self._resultado_conc, 'suma_maximo', 0.0)
+        diferencia = abs(suma_sap - suma_maximo)
         
-        # Crear etiquetas descriptivas que incluyan OT y Orden
-        etiquetas_y = [f"OT: {inc.ot}\nOrd: {inc.orden}" if inc.orden else f"OT: {inc.ot}" for inc in top_10]
-        valores = [abs(float(inc.diferencia)) for inc in top_10]
+        # Colores personalizados para las columnas
+        color_sap = "#89B4FA"    # Azul
+        color_maximo = "#CBA6F7" # Morado
+        color_dif = "#F38BA8"    # Rojo
         
-        fig, ax = plt.subplots(figsize=(5, 4), dpi=100)
+        etiquetas = ['Total SAP', 'Total Máximo', 'Diferencia']
+        valores = [suma_sap, suma_maximo, diferencia]
+        colores = [color_sap, color_maximo, color_dif]
+        
+        fig, ax = plt.subplots(figsize=(6, 4), dpi=100)
         self._estilizar_grafico(fig, ax)
         
-        barras = ax.barh(etiquetas_y, valores, color=COLOR_CHART[TipoInconsistencia.VALOR_DIFERENTE])
+        # Gráfico de columnas (vertical)
+        barras = ax.bar(etiquetas, valores, color=colores, width=0.6)
         
-        ax.set_xlabel('Diferencia Absoluta ($)')
-        ax.invert_yaxis()  # Orden con mayor diferencia arriba
+        ax.set_ylabel('Monto ($)')
         
-        # Ajustar grid solo para el eje X
-        ax.grid(axis='x', color=COLOR_MUTED, linestyle='--', alpha=0.3)
+        # Grid horizontal
+        ax.grid(axis='y', color=COLOR_MUTED, linestyle='--', alpha=0.3)
         ax.set_axisbelow(True)
         
-        # Ocultar bordes superior y derecho
+        # Ocultar bordes innecesarios
         ax.spines['top'].set_visible(False)
         ax.spines['right'].set_visible(False)
+        ax.spines['left'].set_visible(False)
         
-        # Etiquetar barras con el valor
+        # Limpiar ticks Y
+        ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda x, p: f"${x:,.0f}"))
+        
+        # Etiquetar barras arriba
+        max_val = max(valores) if max(valores) > 0 else 1
+        ax.set_ylim(0, max_val * 1.25) # Más espacio para el texto arriba
+        
+        def formato_corto(val):
+            if val == 0: return "$0"
+            if val >= 1_000_000_000: return f"${val/1_000_000_000:.2f}B"
+            elif val >= 1_000_000: return f"${val/1_000_000:.2f}M"
+            elif val >= 1_000: return f"${val/1_000:.1f}K"
+            return f"${val:,.0f}"
+
         for barra in barras:
-            width = barra.get_width()
+            height = barra.get_height()
             ax.text(
-                width + (max(valores)*0.02), 
-                barra.get_y() + barra.get_height()/2, 
-                f"${width:,.2f}", 
-                ha='left', va='center', 
-                color=COLOR_TEXT, fontsize=8
+                barra.get_x() + barra.get_width()/2., 
+                height + (max_val * 0.03),
+                formato_corto(height), 
+                ha='center', va='bottom', 
+                color=COLOR_TEXT, fontsize=10, fontweight='bold'
             )
             
         fig.tight_layout()

@@ -24,8 +24,6 @@ class ResultadoConciliacion:
     total_inconsistencias: int
     ot_faltantes_maximo: int
     ot_faltantes_sap: int
-    ordenes_faltantes_maximo: int
-    ordenes_faltantes_sap: int
     valores_diferentes: int
     exitoso: bool
     mensaje: str
@@ -78,8 +76,6 @@ def ejecutar_conciliacion(
         total_inconsistencias=len(inconsistencias),
         ot_faltantes_maximo=conteos.get(TipoInconsistencia.OT_FALTANTE_EN_MAXIMO, 0),
         ot_faltantes_sap=conteos.get(TipoInconsistencia.OT_FALTANTE_EN_SAP, 0),
-        ordenes_faltantes_maximo=conteos.get(TipoInconsistencia.ORDEN_FALTANTE_EN_MAXIMO, 0),
-        ordenes_faltantes_sap=conteos.get(TipoInconsistencia.ORDEN_FALTANTE_EN_SAP, 0),
         valores_diferentes=conteos.get(TipoInconsistencia.VALOR_DIFERENTE, 0),
         exitoso=True,
         mensaje="Conciliación completada exitosamente.",
@@ -105,94 +101,60 @@ def _comparar(
     ots_sap = set(idx_sap.keys())
     ots_maximo = set(idx_maximo.keys())
 
-    # Pasada 1
     if TipoInconsistencia.OT_FALTANTE_EN_MAXIMO in tipos_activos:
         for ot in sorted(ots_sap - ots_maximo):
+            valor_total_sap = idx_sap[ot]
             inconsistencias.append(_crear(
                 ot=ot,
                 tipo=TipoInconsistencia.OT_FALTANTE_EN_MAXIMO,
+                valor_sap=valor_total_sap,
                 descripcion=f"OT '{ot}' existe en SAP pero no en Máximo.",
             ))
 
     if TipoInconsistencia.OT_FALTANTE_EN_SAP in tipos_activos:
         for ot in sorted(ots_maximo - ots_sap):
+            valor_total_maximo = idx_maximo[ot]
             inconsistencias.append(_crear(
                 ot=ot,
                 tipo=TipoInconsistencia.OT_FALTANTE_EN_SAP,
+                valor_maximo=valor_total_maximo,
                 descripcion=f"OT '{ot}' existe en Máximo pero no en SAP.",
             ))
 
-    # Pasadas 2 y 3
-    comparar_ordenes = (
-        TipoInconsistencia.ORDEN_FALTANTE_EN_MAXIMO in tipos_activos
-        or TipoInconsistencia.ORDEN_FALTANTE_EN_SAP in tipos_activos
-        or TipoInconsistencia.VALOR_DIFERENTE in tipos_activos
-    )
-
-    if comparar_ordenes:
+    if TipoInconsistencia.VALOR_DIFERENTE in tipos_activos:
         for ot in sorted(ots_sap & ots_maximo):
-            ordenes_sap = set(idx_sap[ot].keys())
-            ordenes_maximo = set(idx_maximo[ot].keys())
+            val_sap = idx_sap[ot]
+            val_maximo = idx_maximo[ot]
+            diferencia = abs(val_sap - val_maximo)
 
-            if TipoInconsistencia.ORDEN_FALTANTE_EN_MAXIMO in tipos_activos:
-                for orden in sorted(ordenes_sap - ordenes_maximo):
-                    inconsistencias.append(_crear(
-                        ot=ot,
-                        orden=orden,
-                        tipo=TipoInconsistencia.ORDEN_FALTANTE_EN_MAXIMO,
-                        descripcion=f"OT '{ot}' | Orden '{orden}' existe en SAP pero no en Máximo.",
-                    ))
-
-            if TipoInconsistencia.ORDEN_FALTANTE_EN_SAP in tipos_activos:
-                for orden in sorted(ordenes_maximo - ordenes_sap):
-                    inconsistencias.append(_crear(
-                        ot=ot,
-                        orden=orden,
-                        tipo=TipoInconsistencia.ORDEN_FALTANTE_EN_SAP,
-                        descripcion=f"OT '{ot}' | Orden '{orden}' existe en Máximo pero no en SAP.",
-                    ))
-
-            if TipoInconsistencia.VALOR_DIFERENTE in tipos_activos:
-                for orden in sorted(ordenes_sap & ordenes_maximo):
-                    val_sap = float(idx_sap[ot][orden])
-                    val_maximo = float(idx_maximo[ot][orden])
-                    diferencia = abs(val_sap - val_maximo)
-
-                    if diferencia > tolerancia:
-                        inconsistencias.append(_crear(
-                            ot=ot,
-                            orden=orden,
-                            tipo=TipoInconsistencia.VALOR_DIFERENTE,
-                            valor_sap=val_sap,
-                            valor_maximo=val_maximo,
-                            diferencia=diferencia,
-                            descripcion=(
-                                f"OT '{ot}' | Orden '{orden}' | "
-                                f"SAP: {val_sap:,.4f} ≠ Máximo: {val_maximo:,.4f} "
-                                f"(diferencia: {diferencia:,.4f})"
-                            ),
-                        ))
+            if diferencia > tolerancia:
+                inconsistencias.append(_crear(
+                    ot=ot,
+                    tipo=TipoInconsistencia.VALOR_DIFERENTE,
+                    valor_sap=val_sap,
+                    valor_maximo=val_maximo,
+                    diferencia=diferencia,
+                    descripcion=(
+                        f"OT '{ot}' | SAP: {val_sap:,.4f} ≠ Máximo: {val_maximo:,.4f} "
+                        f"(diferencia: {diferencia:,.4f})"
+                    ),
+                ))
 
     return inconsistencias
 
 
 def _construir_indice(
     registros: List[RegistroSAP] | List[RegistroMaximo],
-) -> dict[str, dict[str, float]]:
-    indice: dict[str, dict[str, float]] = {}
+) -> dict[str, float]:
+    indice: dict[str, float] = {}
     for reg in registros:
         ot = reg.ot.strip().upper()
-        orden = reg.orden.strip().upper()
         valor = float(reg.valor_cotizado)
 
-        if ot not in indice:
-            indice[ot] = {}
-
-        if orden in indice[ot]:
-            logger.warning("Registro duplicado OT='%s' Orden='%s'. Se acumulan los valores.", ot, orden)
-            indice[ot][orden] += valor
+        if ot in indice:
+            indice[ot] += valor
         else:
-            indice[ot][orden] = valor
+            indice[ot] = valor
 
     return indice
 

@@ -2469,3 +2469,456 @@ ModuleNotFoundError: No module named 'models.base'
 2026-04-26 22:07:17 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387619' Orden='6400197684'. Se acumulan los valores.
 2026-04-26 22:07:17 | INFO     | controllers.conciliacion_controller | Se detectaron 205 inconsistencia(s).
 2026-04-26 22:07:17 | INFO     | controllers.conciliacion_controller | Conciliación finalizada.
+2026-04-26 22:08:37 | INFO     | __main__ | ============================================================
+2026-04-26 22:08:37 | INFO     | __main__ | Iniciando Sistema de Conciliación SAP vs Máximo
+2026-04-26 22:08:37 | INFO     | __main__ | ============================================================
+2026-04-26 22:08:38 | INFO     | __main__ | Interfaz gráfica iniciada.
+2026-04-26 22:08:44 | INFO     | controllers.carga_controller | Leyendo archivo SAP...
+2026-04-26 22:08:44 | INFO     | utils.excel_reader | Leyendo archivo SAP: Sap_Data.xlsx (hoja=0)
+2026-04-26 22:08:44 | INFO     | utils.excel_reader | Archivo de SAP cargado exitosamente: 963 registros.
+2026-04-26 22:08:44 | INFO     | controllers.carga_controller | Leyendo archivo Máximo...
+2026-04-26 22:08:44 | INFO     | utils.excel_reader | Leyendo archivo Máximo: Maximo_Data.xlsx (hoja=0)
+2026-04-26 22:08:44 | WARNING  | utils.validators | Máximo: 1 fila(s) con 'valor_cotizado' no numérico — serán ignoradas.
+2026-04-26 22:08:44 | INFO     | utils.excel_reader | Archivo de Máximo cargado exitosamente: 962 registros.
+2026-04-26 22:08:44 | INFO     | controllers.carga_controller | Convirtiendo registros a memoria...
+2026-04-26 22:08:44 | INFO     | controllers.carga_controller | Carga completada — SAP: 963 registros, Máximo: 962 registros.
+2026-04-26 22:08:44 | INFO     | controllers.conciliacion_controller | Comparando datos (ORDEN_FALTANTE_EN_MAXIMO, ORDEN_FALTANTE_EN_SAP, OT_FALTANTE_EN_SAP, OT_FALTANTE_EN_MAXIMO, VALOR_DIFERENTE)...
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385921' Orden='6400195605'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387579' Orden='6400195816'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350427' Orden='6400195908'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350465' Orden='6400195908'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1335109' Orden='6400196142'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385934' Orden='6400196171'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385196' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385196' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387512' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350864' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350769' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1388028' Orden='6400196202'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1348805' Orden='6400196247'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1388040' Orden='6400196269'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387740' Orden='6400196278'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385120' Orden='6400196284'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387739' Orden='6400196303'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384507' Orden='6400196310'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350300' Orden='6400196367'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387581' Orden='6400196421'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384740' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384968' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384987' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384911' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387743' Orden='6400196430'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387741' Orden='6400196432'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387575' Orden='6400196540'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1386673' Orden='6400196574'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387578' Orden='6400196575'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385938' Orden='6400196594'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1339315' Orden='6400196827'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387768' Orden='6400196838'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1339372' Orden='6400197108'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1441478' Orden='6400197111'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387619' Orden='6400197684'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385921' Orden='6400195605'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387579' Orden='6400195816'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350427' Orden='6400195908'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350465' Orden='6400195908'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384739' Orden='6400196081'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1335109' Orden='6400196142'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385934' Orden='6400196171'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385196' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385196' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387512' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350864' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350769' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1388028' Orden='6400196202'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1348805' Orden='6400196247'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1352664' Orden='6400196259'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1388040' Orden='6400196269'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387740' Orden='6400196278'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385120' Orden='6400196284'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387739' Orden='6400196303'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384507' Orden='6400196310'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1361368' Orden='6400196354'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350338' Orden='6400196283'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350300' Orden='6400196367'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350262' Orden='6400196283'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387581' Orden='6400196421'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384740' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384968' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384987' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384911' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387743' Orden='6400196430'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387741' Orden='6400196432'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384738' Orden='6400196537'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387575' Orden='6400196540'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1386673' Orden='6400196574'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387578' Orden='6400196575'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385938' Orden='6400196594'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384949' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1348381' Orden='6400197227'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1339315' Orden='6400196827'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387768' Orden='6400196838'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1339372' Orden='6400197108'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1441478' Orden='6400197112'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385044' Orden='6400197542'. Se acumulan los valores.
+2026-04-26 22:08:44 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387619' Orden='6400197684'. Se acumulan los valores.
+2026-04-26 22:08:44 | INFO     | controllers.conciliacion_controller | Se detectaron 205 inconsistencia(s).
+2026-04-26 22:08:44 | INFO     | controllers.conciliacion_controller | Conciliación finalizada.
+2026-04-26 22:21:14 | INFO     | __main__ | ============================================================
+2026-04-26 22:21:14 | INFO     | __main__ | Iniciando Sistema de Conciliación SAP vs Máximo
+2026-04-26 22:21:14 | INFO     | __main__ | ============================================================
+2026-04-26 22:21:15 | INFO     | __main__ | Interfaz gráfica iniciada.
+2026-04-26 22:21:21 | INFO     | controllers.carga_controller | Leyendo archivo SAP...
+2026-04-26 22:21:21 | INFO     | utils.excel_reader | Leyendo archivo SAP: Sap_Data.xlsx (hoja=0)
+2026-04-26 22:21:21 | INFO     | utils.excel_reader | Archivo de SAP cargado exitosamente: 963 registros.
+2026-04-26 22:21:21 | INFO     | controllers.carga_controller | Leyendo archivo Máximo...
+2026-04-26 22:21:21 | INFO     | utils.excel_reader | Leyendo archivo Máximo: Maximo_Data.xlsx (hoja=0)
+2026-04-26 22:21:21 | WARNING  | utils.validators | Máximo: 1 fila(s) con 'valor_cotizado' no numérico — serán ignoradas.
+2026-04-26 22:21:21 | INFO     | utils.excel_reader | Archivo de Máximo cargado exitosamente: 962 registros.
+2026-04-26 22:21:21 | INFO     | controllers.carga_controller | Convirtiendo registros a memoria...
+2026-04-26 22:21:22 | INFO     | controllers.carga_controller | Carga completada — SAP: 963 registros, Máximo: 962 registros.
+2026-04-26 22:21:22 | INFO     | controllers.conciliacion_controller | Comparando datos (ORDEN_FALTANTE_EN_SAP, ORDEN_FALTANTE_EN_MAXIMO, OT_FALTANTE_EN_MAXIMO, VALOR_DIFERENTE, OT_FALTANTE_EN_SAP)...
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385921' Orden='6400195605'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387579' Orden='6400195816'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350427' Orden='6400195908'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350465' Orden='6400195908'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1335109' Orden='6400196142'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385934' Orden='6400196171'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385196' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385196' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387512' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350864' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350769' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1388028' Orden='6400196202'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1348805' Orden='6400196247'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1388040' Orden='6400196269'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387740' Orden='6400196278'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385120' Orden='6400196284'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387739' Orden='6400196303'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384507' Orden='6400196310'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350300' Orden='6400196367'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387581' Orden='6400196421'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384740' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384968' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384987' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384911' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387743' Orden='6400196430'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387741' Orden='6400196432'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387575' Orden='6400196540'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1386673' Orden='6400196574'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387578' Orden='6400196575'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385938' Orden='6400196594'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1339315' Orden='6400196827'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387768' Orden='6400196838'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1339372' Orden='6400197108'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1441478' Orden='6400197111'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387619' Orden='6400197684'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385921' Orden='6400195605'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387579' Orden='6400195816'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350427' Orden='6400195908'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350465' Orden='6400195908'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384739' Orden='6400196081'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1335109' Orden='6400196142'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385934' Orden='6400196171'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385196' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385196' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387512' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350864' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350769' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1388028' Orden='6400196202'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1348805' Orden='6400196247'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1352664' Orden='6400196259'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1388040' Orden='6400196269'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387740' Orden='6400196278'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385120' Orden='6400196284'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387739' Orden='6400196303'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384507' Orden='6400196310'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1361368' Orden='6400196354'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350338' Orden='6400196283'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350300' Orden='6400196367'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350262' Orden='6400196283'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387581' Orden='6400196421'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384740' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384968' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384987' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384911' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387743' Orden='6400196430'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387741' Orden='6400196432'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384738' Orden='6400196537'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387575' Orden='6400196540'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1386673' Orden='6400196574'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387578' Orden='6400196575'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385938' Orden='6400196594'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384949' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1348381' Orden='6400197227'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1339315' Orden='6400196827'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387768' Orden='6400196838'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1339372' Orden='6400197108'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1441478' Orden='6400197112'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385044' Orden='6400197542'. Se acumulan los valores.
+2026-04-26 22:21:22 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387619' Orden='6400197684'. Se acumulan los valores.
+2026-04-26 22:21:22 | INFO     | controllers.conciliacion_controller | Se detectaron 205 inconsistencia(s).
+2026-04-26 22:21:22 | INFO     | controllers.conciliacion_controller | Conciliación finalizada.
+2026-04-26 22:26:43 | INFO     | __main__ | ============================================================
+2026-04-26 22:26:43 | INFO     | __main__ | Iniciando Sistema de Conciliación SAP vs Máximo
+2026-04-26 22:26:43 | INFO     | __main__ | ============================================================
+2026-04-26 22:26:45 | INFO     | __main__ | Interfaz gráfica iniciada.
+2026-04-26 22:26:51 | INFO     | controllers.carga_controller | Leyendo archivo SAP...
+2026-04-26 22:26:51 | INFO     | utils.excel_reader | Leyendo archivo SAP: Sap_Data.xlsx (hoja=0)
+2026-04-26 22:26:51 | INFO     | utils.excel_reader | Archivo de SAP cargado exitosamente: 963 registros.
+2026-04-26 22:26:51 | INFO     | controllers.carga_controller | Leyendo archivo Máximo...
+2026-04-26 22:26:51 | INFO     | utils.excel_reader | Leyendo archivo Máximo: Maximo_Data.xlsx (hoja=0)
+2026-04-26 22:26:51 | WARNING  | utils.validators | Máximo: 1 fila(s) con 'valor_cotizado' no numérico — serán ignoradas.
+2026-04-26 22:26:51 | INFO     | utils.excel_reader | Archivo de Máximo cargado exitosamente: 962 registros.
+2026-04-26 22:26:51 | INFO     | controllers.carga_controller | Convirtiendo registros a memoria...
+2026-04-26 22:26:51 | INFO     | controllers.carga_controller | Carga completada — SAP: 963 registros, Máximo: 962 registros.
+2026-04-26 22:26:51 | INFO     | controllers.conciliacion_controller | Comparando datos (OT_FALTANTE_EN_MAXIMO, OT_FALTANTE_EN_SAP, ORDEN_FALTANTE_EN_MAXIMO, VALOR_DIFERENTE, ORDEN_FALTANTE_EN_SAP)...
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385921' Orden='6400195605'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387579' Orden='6400195816'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350427' Orden='6400195908'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350465' Orden='6400195908'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1335109' Orden='6400196142'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385934' Orden='6400196171'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385196' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385196' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387512' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350864' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350769' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1388028' Orden='6400196202'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1348805' Orden='6400196247'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1388040' Orden='6400196269'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387740' Orden='6400196278'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385120' Orden='6400196284'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387739' Orden='6400196303'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384507' Orden='6400196310'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350300' Orden='6400196367'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387581' Orden='6400196421'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384740' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384968' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384987' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384911' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387743' Orden='6400196430'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387741' Orden='6400196432'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387575' Orden='6400196540'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1386673' Orden='6400196574'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387578' Orden='6400196575'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385938' Orden='6400196594'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1339315' Orden='6400196827'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387768' Orden='6400196838'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1339372' Orden='6400197108'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1441478' Orden='6400197111'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387619' Orden='6400197684'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385921' Orden='6400195605'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387579' Orden='6400195816'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350427' Orden='6400195908'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350465' Orden='6400195908'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384739' Orden='6400196081'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1335109' Orden='6400196142'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385934' Orden='6400196171'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385196' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385196' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387512' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350864' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350769' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1388028' Orden='6400196202'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1348805' Orden='6400196247'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1352664' Orden='6400196259'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1388040' Orden='6400196269'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387740' Orden='6400196278'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385120' Orden='6400196284'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387739' Orden='6400196303'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384507' Orden='6400196310'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1361368' Orden='6400196354'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350338' Orden='6400196283'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350300' Orden='6400196367'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350262' Orden='6400196283'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387581' Orden='6400196421'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384740' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384968' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384987' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384911' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387743' Orden='6400196430'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387741' Orden='6400196432'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384738' Orden='6400196537'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387575' Orden='6400196540'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1386673' Orden='6400196574'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387578' Orden='6400196575'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385938' Orden='6400196594'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384949' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1348381' Orden='6400197227'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1339315' Orden='6400196827'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387768' Orden='6400196838'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1339372' Orden='6400197108'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1441478' Orden='6400197112'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385044' Orden='6400197542'. Se acumulan los valores.
+2026-04-26 22:26:51 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387619' Orden='6400197684'. Se acumulan los valores.
+2026-04-26 22:26:51 | INFO     | controllers.conciliacion_controller | Se detectaron 205 inconsistencia(s).
+2026-04-26 22:26:51 | INFO     | controllers.conciliacion_controller | Conciliación finalizada.
+2026-04-26 22:33:03 | INFO     | __main__ | ============================================================
+2026-04-26 22:33:03 | INFO     | __main__ | Iniciando Sistema de Conciliación SAP vs Máximo
+2026-04-26 22:33:03 | INFO     | __main__ | ============================================================
+2026-04-26 22:33:05 | INFO     | __main__ | Interfaz gráfica iniciada.
+2026-04-26 22:33:10 | INFO     | controllers.carga_controller | Leyendo archivo SAP...
+2026-04-26 22:33:10 | INFO     | utils.excel_reader | Leyendo archivo SAP: Sap_Data.xlsx (hoja=0)
+2026-04-26 22:33:10 | INFO     | utils.excel_reader | Archivo de SAP cargado exitosamente: 963 registros.
+2026-04-26 22:33:10 | INFO     | controllers.carga_controller | Leyendo archivo Máximo...
+2026-04-26 22:33:10 | INFO     | utils.excel_reader | Leyendo archivo Máximo: Maximo_Data.xlsx (hoja=0)
+2026-04-26 22:33:10 | WARNING  | utils.validators | Máximo: 1 fila(s) con 'valor_cotizado' no numérico — serán ignoradas.
+2026-04-26 22:33:10 | INFO     | utils.excel_reader | Archivo de Máximo cargado exitosamente: 962 registros.
+2026-04-26 22:33:10 | INFO     | controllers.carga_controller | Convirtiendo registros a memoria...
+2026-04-26 22:33:10 | INFO     | controllers.carga_controller | Carga completada — SAP: 963 registros, Máximo: 962 registros.
+2026-04-26 22:33:10 | INFO     | controllers.conciliacion_controller | Comparando datos (ORDEN_FALTANTE_EN_SAP, VALOR_DIFERENTE, ORDEN_FALTANTE_EN_MAXIMO, OT_FALTANTE_EN_MAXIMO, OT_FALTANTE_EN_SAP)...
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385921' Orden='6400195605'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387579' Orden='6400195816'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350427' Orden='6400195908'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350465' Orden='6400195908'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1335109' Orden='6400196142'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385934' Orden='6400196171'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385196' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385196' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387512' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350864' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350769' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1388028' Orden='6400196202'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1348805' Orden='6400196247'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1388040' Orden='6400196269'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387740' Orden='6400196278'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385120' Orden='6400196284'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387739' Orden='6400196303'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384507' Orden='6400196310'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350300' Orden='6400196367'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387581' Orden='6400196421'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384740' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384968' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384987' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384911' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387743' Orden='6400196430'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387741' Orden='6400196432'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387575' Orden='6400196540'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1386673' Orden='6400196574'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387578' Orden='6400196575'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385938' Orden='6400196594'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1339315' Orden='6400196827'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387768' Orden='6400196838'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1339372' Orden='6400197108'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1441478' Orden='6400197111'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387619' Orden='6400197684'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385921' Orden='6400195605'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387579' Orden='6400195816'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350427' Orden='6400195908'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350465' Orden='6400195908'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384739' Orden='6400196081'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1335109' Orden='6400196142'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385934' Orden='6400196171'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385196' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385196' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387512' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350864' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350769' Orden='6400196190'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1388028' Orden='6400196202'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1348805' Orden='6400196247'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1352664' Orden='6400196259'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1388040' Orden='6400196269'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387740' Orden='6400196278'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385120' Orden='6400196284'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387739' Orden='6400196303'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384507' Orden='6400196310'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1361368' Orden='6400196354'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350338' Orden='6400196283'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350300' Orden='6400196367'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1350262' Orden='6400196283'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387581' Orden='6400196421'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384740' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384968' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384987' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384911' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387743' Orden='6400196430'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387741' Orden='6400196432'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384738' Orden='6400196537'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387575' Orden='6400196540'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1386673' Orden='6400196574'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387578' Orden='6400196575'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385938' Orden='6400196594'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1384949' Orden='6400196425'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1348381' Orden='6400197227'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1339315' Orden='6400196827'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387768' Orden='6400196838'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1339372' Orden='6400197108'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1441478' Orden='6400197112'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1385044' Orden='6400197542'. Se acumulan los valores.
+2026-04-26 22:33:10 | WARNING  | controllers.conciliacion_controller | Registro duplicado OT='1387619' Orden='6400197684'. Se acumulan los valores.
+2026-04-26 22:33:10 | INFO     | controllers.conciliacion_controller | Se detectaron 205 inconsistencia(s).
+2026-04-26 22:33:10 | INFO     | controllers.conciliacion_controller | Conciliación finalizada.
+2026-04-26 22:44:33 | INFO     | __main__ | ============================================================
+2026-04-26 22:44:33 | INFO     | __main__ | Iniciando Sistema de Conciliación SAP vs Máximo
+2026-04-26 22:44:33 | INFO     | __main__ | ============================================================
+2026-04-26 22:44:34 | CRITICAL | __main__ | Error fatal en la aplicación: type object 'TipoInconsistencia' has no attribute 'ORDEN_FALTANTE_EN_MAXIMO'
+Traceback (most recent call last):
+  File "C:\Users\cuent\Documents\Practicas_Codigo\conciliacion_sap_maximo\main.py", line 37, in main
+    app = MainWindow()
+  File "C:\Users\cuent\Documents\Practicas_Codigo\conciliacion_sap_maximo\views\main_window.py", line 51, in __init__
+    self._construir_layout()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\cuent\Documents\Practicas_Codigo\conciliacion_sap_maximo\views\main_window.py", line 237, in _construir_layout
+    self._inicializar_vistas()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\cuent\Documents\Practicas_Codigo\conciliacion_sap_maximo\views\main_window.py", line 244, in _inicializar_vistas
+    from views.resultado_view import ResultadoView
+  File "C:\Users\cuent\Documents\Practicas_Codigo\conciliacion_sap_maximo\views\resultado_view.py", line 32, in <module>
+    TipoInconsistencia.ORDEN_FALTANTE_EN_MAXIMO: "#3D2810",
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: type object 'TipoInconsistencia' has no attribute 'ORDEN_FALTANTE_EN_MAXIMO'. Did you mean: 'OT_FALTANTE_EN_MAXIMO'?
+2026-04-26 22:46:05 | INFO     | __main__ | ============================================================
+2026-04-26 22:46:05 | INFO     | __main__ | Iniciando Sistema de Conciliación SAP vs Máximo
+2026-04-26 22:46:05 | INFO     | __main__ | ============================================================
+2026-04-26 22:46:06 | INFO     | __main__ | Interfaz gráfica iniciada.
+2026-04-26 22:46:11 | INFO     | __main__ | Aplicación cerrada correctamente.
+2026-04-26 22:46:24 | INFO     | __main__ | ============================================================
+2026-04-26 22:46:24 | INFO     | __main__ | Iniciando Sistema de Conciliación SAP vs Máximo
+2026-04-26 22:46:24 | INFO     | __main__ | ============================================================
+2026-04-26 22:46:25 | INFO     | __main__ | Interfaz gráfica iniciada.
+2026-04-26 22:46:31 | INFO     | controllers.carga_controller | Leyendo archivo SAP...
+2026-04-26 22:46:31 | INFO     | utils.excel_reader | Leyendo archivo SAP: Sap_Data.xlsx (hoja=0)
+2026-04-26 22:46:31 | INFO     | utils.excel_reader | Archivo de SAP cargado exitosamente: 963 registros.
+2026-04-26 22:46:31 | INFO     | controllers.carga_controller | Leyendo archivo Máximo...
+2026-04-26 22:46:31 | INFO     | utils.excel_reader | Leyendo archivo Máximo: Maximo_Data.xlsx (hoja=0)
+2026-04-26 22:46:31 | WARNING  | utils.validators | Máximo: 1 fila(s) con 'valor_cotizado' no numérico — serán ignoradas.
+2026-04-26 22:46:31 | INFO     | utils.excel_reader | Archivo de Máximo cargado exitosamente: 962 registros.
+2026-04-26 22:46:31 | INFO     | controllers.carga_controller | Convirtiendo registros a memoria...
+2026-04-26 22:46:31 | INFO     | controllers.carga_controller | Carga completada — SAP: 963 registros, Máximo: 962 registros.
+2026-04-26 22:46:31 | INFO     | controllers.conciliacion_controller | Comparando datos (VALOR_DIFERENTE, OT_FALTANTE_EN_MAXIMO, OT_FALTANTE_EN_SAP)...
+2026-04-26 22:46:31 | INFO     | controllers.conciliacion_controller | Se detectaron 177 inconsistencia(s).
+2026-04-26 22:46:31 | INFO     | controllers.conciliacion_controller | Conciliación finalizada.
+2026-04-26 22:46:52 | INFO     | controllers.reporte_controller | Reporte generado: C:\Users\cuent\Documents\reporte_conciliacion_carga1777261591_20260426_224652.xlsx
+2026-04-26 22:47:25 | INFO     | __main__ | ============================================================
+2026-04-26 22:47:25 | INFO     | __main__ | Iniciando Sistema de Conciliación SAP vs Máximo
+2026-04-26 22:47:25 | INFO     | __main__ | ============================================================
+2026-04-26 22:47:27 | INFO     | __main__ | Interfaz gráfica iniciada.
+2026-04-26 22:47:41 | INFO     | controllers.carga_controller | Leyendo archivo SAP...
+2026-04-26 22:47:41 | INFO     | utils.excel_reader | Leyendo archivo SAP: Sap_Data.xlsx (hoja=0)
+2026-04-26 22:47:41 | INFO     | utils.excel_reader | Archivo de SAP cargado exitosamente: 963 registros.
+2026-04-26 22:47:41 | INFO     | controllers.carga_controller | Leyendo archivo Máximo...
+2026-04-26 22:47:41 | INFO     | utils.excel_reader | Leyendo archivo Máximo: Maximo_Data.xlsx (hoja=0)
+2026-04-26 22:47:41 | WARNING  | utils.validators | Máximo: 1 fila(s) con 'valor_cotizado' no numérico — serán ignoradas.
+2026-04-26 22:47:41 | INFO     | utils.excel_reader | Archivo de Máximo cargado exitosamente: 962 registros.
+2026-04-26 22:47:41 | INFO     | controllers.carga_controller | Convirtiendo registros a memoria...
+2026-04-26 22:47:41 | INFO     | controllers.carga_controller | Carga completada — SAP: 963 registros, Máximo: 962 registros.
+2026-04-26 22:47:41 | INFO     | controllers.conciliacion_controller | Comparando datos (VALOR_DIFERENTE, OT_FALTANTE_EN_MAXIMO, OT_FALTANTE_EN_SAP)...
+2026-04-26 22:47:41 | INFO     | controllers.conciliacion_controller | Se detectaron 177 inconsistencia(s).
+2026-04-26 22:47:41 | INFO     | controllers.conciliacion_controller | Conciliación finalizada.
+2026-04-26 22:49:20 | INFO     | __main__ | ============================================================
+2026-04-26 22:49:20 | INFO     | __main__ | Iniciando Sistema de Conciliación SAP vs Máximo
+2026-04-26 22:49:20 | INFO     | __main__ | ============================================================
+2026-04-26 22:49:21 | INFO     | __main__ | Interfaz gráfica iniciada.
+2026-04-26 22:49:29 | INFO     | controllers.carga_controller | Leyendo archivo SAP...
+2026-04-26 22:49:29 | INFO     | utils.excel_reader | Leyendo archivo SAP: Sap_Data.xlsx (hoja=0)
+2026-04-26 22:49:29 | INFO     | utils.excel_reader | Archivo de SAP cargado exitosamente: 963 registros.
+2026-04-26 22:49:29 | INFO     | controllers.carga_controller | Leyendo archivo Máximo...
+2026-04-26 22:49:29 | INFO     | utils.excel_reader | Leyendo archivo Máximo: Maximo_Data.xlsx (hoja=0)
+2026-04-26 22:49:29 | WARNING  | utils.validators | Máximo: 1 fila(s) con 'valor_cotizado' no numérico — serán ignoradas.
+2026-04-26 22:49:29 | INFO     | utils.excel_reader | Archivo de Máximo cargado exitosamente: 962 registros.
+2026-04-26 22:49:29 | INFO     | controllers.carga_controller | Convirtiendo registros a memoria...
+2026-04-26 22:49:29 | INFO     | controllers.carga_controller | Carga completada — SAP: 963 registros, Máximo: 962 registros.
+2026-04-26 22:49:29 | INFO     | controllers.conciliacion_controller | Comparando datos (OT_FALTANTE_EN_SAP, OT_FALTANTE_EN_MAXIMO, VALOR_DIFERENTE)...
+2026-04-26 22:49:29 | INFO     | controllers.conciliacion_controller | Se detectaron 177 inconsistencia(s).
+2026-04-26 22:49:29 | INFO     | controllers.conciliacion_controller | Conciliación finalizada.

@@ -59,23 +59,8 @@ class TestConciliacion(unittest.TestCase):
         self.assertEqual(len(incs), 1)
         self.assertEqual(incs[0].tipo_inconsistencia, TipoInconsistencia.OT_FALTANTE_EN_SAP.value)
 
-    # ── Orden Faltante ────────────────────────────────────────────────────────
-
-    def test_orden_faltante_en_maximo(self):
-        incs = self._ejecutar(
-            [("OT001", "ORD-1", 1000), ("OT001", "ORD-2", 500)],
-            [("OT001", "ORD-1", 1000)],  # ORD-2 ausente en Máximo
-        )
-        tipos = {i.tipo_inconsistencia for i in incs}
-        self.assertIn(TipoInconsistencia.ORDEN_FALTANTE_EN_MAXIMO.value, tipos)
-
-    def test_orden_faltante_en_sap(self):
-        incs = self._ejecutar(
-            [("OT001", "ORD-1", 1000)],
-            [("OT001", "ORD-1", 1000), ("OT001", "ORD-3", 750)],  # ORD-3 ausente en SAP
-        )
-        tipos = {i.tipo_inconsistencia for i in incs}
-        self.assertIn(TipoInconsistencia.ORDEN_FALTANTE_EN_SAP.value, tipos)
+    # ── Orden Faltante (Eliminadas) ───────────────────────────────────────────
+    # Ya no se compara a nivel de orden.
 
     # ── Valor Diferente ───────────────────────────────────────────────────────
 
@@ -108,8 +93,8 @@ class TestConciliacion(unittest.TestCase):
         incs = self._ejecutar(
             [
                 ("OT001", "ORD-1", 1000),   # OT solo en SAP
-                ("OT002", "ORD-1", 500),    # Valor diferente
-                ("OT002", "ORD-2", 300),    # Orden no en Máximo
+                ("OT002", "ORD-1", 500),    # Valor diferente (suma=800 vs 600)
+                ("OT002", "ORD-2", 300),
             ],
             [
                 ("OT002", "ORD-1", 600),    # Valor diferente
@@ -119,19 +104,18 @@ class TestConciliacion(unittest.TestCase):
         tipos = {i.tipo_inconsistencia for i in incs}
         self.assertIn(TipoInconsistencia.OT_FALTANTE_EN_MAXIMO.value, tipos)
         self.assertIn(TipoInconsistencia.OT_FALTANTE_EN_SAP.value, tipos)
-        self.assertIn(TipoInconsistencia.ORDEN_FALTANTE_EN_MAXIMO.value, tipos)
         self.assertIn(TipoInconsistencia.VALOR_DIFERENTE.value, tipos)
 
     # ── Construcción de índice ────────────────────────────────────────────────
 
     def test_indice_acumula_duplicados(self):
-        """Si una OT+Orden aparece 2 veces, debe acumular el valor."""
+        """Si una OT aparece 2 veces, debe acumular el valor."""
         registros = [
             _mock_sap("OT001", "ORD-1", 100),
             _mock_sap("OT001", "ORD-1", 200),
         ]
         indice = _construir_indice(registros)
-        self.assertEqual(indice["OT001"]["ORD-1"], 300.0)
+        self.assertEqual(indice["OT001"], 300.0)
 
 
 if __name__ == "__main__":

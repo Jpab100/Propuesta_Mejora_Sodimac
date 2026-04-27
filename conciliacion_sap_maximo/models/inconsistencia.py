@@ -14,8 +14,6 @@ class TipoInconsistencia(str, Enum):
     """Enum de Python para usar en el Controller con type safety."""
     OT_FALTANTE_EN_MAXIMO    = "OT_FALTANTE_EN_MAXIMO"
     OT_FALTANTE_EN_SAP       = "OT_FALTANTE_EN_SAP"
-    ORDEN_FALTANTE_EN_MAXIMO = "ORDEN_FALTANTE_EN_MAXIMO"
-    ORDEN_FALTANTE_EN_SAP    = "ORDEN_FALTANTE_EN_SAP"
     VALOR_DIFERENTE          = "VALOR_DIFERENTE"
 
 
@@ -23,8 +21,6 @@ class TipoInconsistencia(str, Enum):
 ETIQUETA_TIPO: dict[str, str] = {
     TipoInconsistencia.OT_FALTANTE_EN_MAXIMO:    "OT faltante en Máximo",
     TipoInconsistencia.OT_FALTANTE_EN_SAP:       "OT faltante en SAP",
-    TipoInconsistencia.ORDEN_FALTANTE_EN_MAXIMO: "Orden faltante en Máximo",
-    TipoInconsistencia.ORDEN_FALTANTE_EN_SAP:    "Orden faltante en SAP",
     TipoInconsistencia.VALOR_DIFERENTE:          "Valor diferente",
 }
 

@@ -29,8 +29,6 @@ COLOR_MUTED  = "#6C7086"
 COLOR_FILA: dict[str, str] = {
     TipoInconsistencia.OT_FALTANTE_EN_MAXIMO:    "#3D1A1A",
     TipoInconsistencia.OT_FALTANTE_EN_SAP:       "#3D3310",
-    TipoInconsistencia.ORDEN_FALTANTE_EN_MAXIMO: "#3D2810",
-    TipoInconsistencia.ORDEN_FALTANTE_EN_SAP:    "#1C3020",
     TipoInconsistencia.VALOR_DIFERENTE:          "#10253D",
 }
 
@@ -166,8 +164,6 @@ class ResultadoView(tk.Frame):
         definiciones = [
             ("OT Faltante\nen Máximo",    TipoInconsistencia.OT_FALTANTE_EN_MAXIMO,    "#F38BA8"),
             ("OT Faltante\nen SAP",       TipoInconsistencia.OT_FALTANTE_EN_SAP,       "#FAB387"),
-            ("Orden Faltante\nen Máximo", TipoInconsistencia.ORDEN_FALTANTE_EN_MAXIMO, "#F9E2AF"),
-            ("Orden Faltante\nen SAP",    TipoInconsistencia.ORDEN_FALTANTE_EN_SAP,    "#A6E3A1"),
             ("Valores\nDiferentes",       TipoInconsistencia.VALOR_DIFERENTE,          "#89DCEB"),
         ]
         for titulo, tipo, color in definiciones:

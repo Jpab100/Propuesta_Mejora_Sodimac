@@ -63,8 +63,6 @@ class CargaView(tk.Frame):
         self._tipos_vars: dict[TipoInconsistencia, tk.BooleanVar] = {
             TipoInconsistencia.OT_FALTANTE_EN_MAXIMO:    tk.BooleanVar(value=True),
             TipoInconsistencia.OT_FALTANTE_EN_SAP:       tk.BooleanVar(value=True),
-            TipoInconsistencia.ORDEN_FALTANTE_EN_MAXIMO: tk.BooleanVar(value=True),
-            TipoInconsistencia.ORDEN_FALTANTE_EN_SAP:    tk.BooleanVar(value=True),
             TipoInconsistencia.VALOR_DIFERENTE:          tk.BooleanVar(value=True),
         }
 
@@ -202,9 +200,7 @@ class CargaView(tk.Frame):
         etiquetas = [
             (TipoInconsistencia.OT_FALTANTE_EN_MAXIMO,    "OT faltante en Máximo",   0, 0),
             (TipoInconsistencia.OT_FALTANTE_EN_SAP,       "OT faltante en SAP",       0, 1),
-            (TipoInconsistencia.ORDEN_FALTANTE_EN_MAXIMO, "Orden faltante en Máximo", 1, 0),
-            (TipoInconsistencia.ORDEN_FALTANTE_EN_SAP,    "Orden faltante en SAP",    1, 1),
-            (TipoInconsistencia.VALOR_DIFERENTE,          "Valores diferentes",       2, 0),
+            (TipoInconsistencia.VALOR_DIFERENTE,          "Valor diferente",          1, 0),
         ]
 
         for tipo, etiqueta, fila, col in etiquetas:

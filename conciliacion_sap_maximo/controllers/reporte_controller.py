@@ -32,10 +32,8 @@ logger = get_logger(__name__)
 # ── Paleta de colores por tipo de inconsistencia ─────────────────────────────
 COLOR_POR_TIPO: dict[str, str] = {
     TipoInconsistencia.OT_FALTANTE_EN_MAXIMO:    "FFC7CE",  # Rojo claro
-    TipoInconsistencia.OT_FALTANTE_EN_SAP:       "FFEB9C",  # Amarillo
-    TipoInconsistencia.ORDEN_FALTANTE_EN_MAXIMO: "FCE4D6",  # Naranja claro
-    TipoInconsistencia.ORDEN_FALTANTE_EN_SAP:    "E2EFDA",  # Verde claro
-    TipoInconsistencia.VALOR_DIFERENTE:          "DDEBF7",  # Azul claro
+    TipoInconsistencia.OT_FALTANTE_EN_SAP:       "F4B084",  # Naranja
+    TipoInconsistencia.VALOR_DIFERENTE:          "9BC2E6",  # Azul claro
 }
 
 COLOR_HEADER = "2F4F8F"   # Azul oscuro para encabezados
